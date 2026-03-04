@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#64748b"/>
+    </marker>
+    <marker id="ah-w" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="470" rx="16" fill="#0f172a"/>
+
+  <g transform="translate(0, 16)">
+  <!-- Title -->
+  <text x="410" y="30" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600" letter-spacing="0.5">Scheduler — Dispatch Flow</text>
+
+  <!-- ===== Ready Task ===== -->
+  <rect x="335" y="46" width="150" height="40" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="410" y="71" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="600">Ready Task</text>
+
+  <!-- Arrow: Task → Diamond -->
+  <line x1="410" y1="86" x2="410" y2="108" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- ===== Decision Diamond ===== -->
+  <polygon points="410,108 474,144 410,180 346,144" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="410" y="140" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="600">Execution</text>
+  <text x="410" y="154" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="600">Target?</text>
+
+  <!-- Fan-out arrows with labels -->
+  <!-- Local: from left vertex -->
+  <line x1="346" y1="144" x2="200" y2="208" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="254" y="172" fill="#94a3b8" font-size="10" font-weight="600">Local</text>
+
+  <!-- Sidecar: from bottom vertex -->
+  <line x1="410" y1="180" x2="410" y2="208" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="434" y="198" fill="#94a3b8" font-size="10" font-weight="600">Sidecar(id)</text>
+
+  <!-- Cloud: from right vertex -->
+  <line x1="474" y1="144" x2="628" y2="208" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="562" y="172" fill="#94a3b8" font-size="10" font-weight="600">Cloud</text>
+
+  <!-- ===== COLUMN 1: Local Dispatch ===== -->
+  <!-- Subgroup background -->
+  <rect x="34" y="210" width="226" height="200" rx="10" fill="#0d1520" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="147" y="232" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600" letter-spacing="0.8">LOCAL DISPATCH</text>
+
+  <!-- Step 1: Agent Router -->
+  <rect x="56" y="244" width="182" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="147" y="264" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Agent Router</text>
+  <text x="147" y="279" text-anchor="middle" fill="#94a3b8" font-size="10">match type → idle agent</text>
+
+  <!-- Arrow -->
+  <line x1="147" y1="288" x2="147" y2="306" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ah-w)"/>
+
+  <!-- Step 2: Local Agent -->
+  <rect x="56" y="308" width="182" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="147" y="328" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Local Agent</text>
+  <text x="147" y="343" text-anchor="middle" fill="#94a3b8" font-size="10">mpsc channel</text>
+
+  <!-- Protocol label -->
+  <text x="147" y="380" text-anchor="middle" fill="#475569" font-size="9" font-style="italic">in-process async</text>
+
+  <!-- ===== COLUMN 2: Sidecar Dispatch ===== -->
+  <!-- Subgroup background -->
+  <rect x="297" y="210" width="226" height="200" rx="10" fill="#0d1520" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="410" y="232" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600" letter-spacing="0.8">SIDECAR DISPATCH</text>
+
+  <!-- Step 1: Lookup -->
+  <rect x="315" y="242" width="190" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="410" y="266" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Lookup device WS conn</text>
+
+  <!-- Arrow -->
+  <line x1="410" y1="280" x2="410" y2="294" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ah-w)"/>
+
+  <!-- Step 2: Push -->
+  <rect x="315" y="296" width="190" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="410" y="320" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Push task via WebSocket</text>
+
+  <!-- Arrow -->
+  <line x1="410" y1="334" x2="410" y2="348" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#ah-w)"/>
+
+  <!-- Step 3: Await -->
+  <rect x="315" y="350" width="190" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="410" y="374" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Await result via WS</text>
+
+  <!-- Protocol label -->
+  <text x="410" y="400" text-anchor="middle" fill="#475569" font-size="9" font-style="italic">WebSocket push/pull</text>
+
+  <!-- ===== COLUMN 3: Cloud Dispatch ===== -->
+  <!-- Subgroup background -->
+  <rect x="560" y="210" width="226" height="200" rx="10" fill="#0d1520" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="673" y="232" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600" letter-spacing="0.8">CLOUD DISPATCH</text>
+
+  <!-- Step 1: Cloud Agent -->
+  <rect x="582" y="244" width="182" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="673" y="264" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="600">Cloud Agent</text>
+  <text x="673" y="279" text-anchor="middle" fill="#94a3b8" font-size="10">HTTPS request</text>
+
+  <!-- Protocol label -->
+  <text x="673" y="380" text-anchor="middle" fill="#475569" font-size="9" font-style="italic">OpenAI-compatible API</text>
+  </g>
+</svg>

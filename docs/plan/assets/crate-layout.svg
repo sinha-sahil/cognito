@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <marker id="ah-gray" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#64748b"/>
+    </marker>
+    <marker id="ah-amber" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#f59e0b"/>
+    </marker>
+    <marker id="ah-blue" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="760" rx="16" fill="#0f172a"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="600" letter-spacing="0.5">Cargo Workspace — Crate Dependencies</text>
+
+  <!-- Row labels -->
+  <text x="36" y="100" fill="#475569" font-size="10" font-weight="600" letter-spacing="1">ENTRY</text>
+  <text x="36" y="220" fill="#475569" font-size="10" font-weight="600" letter-spacing="1">CORE</text>
+  <text x="36" y="370" fill="#475569" font-size="10" font-weight="600" letter-spacing="1">LOGIC</text>
+  <text x="36" y="530" fill="#475569" font-size="10" font-weight="600" letter-spacing="1">DATA</text>
+  <text x="36" y="680" fill="#475569" font-size="10" font-weight="600" letter-spacing="1">SHARED</text>
+
+  <!-- Row dividers -->
+  <line x1="90" y1="148" x2="920" y2="148" stroke="#1e293b" stroke-width="1"/>
+  <line x1="90" y1="270" x2="920" y2="270" stroke="#1e293b" stroke-width="1"/>
+  <line x1="90" y1="440" x2="920" y2="440" stroke="#1e293b" stroke-width="1"/>
+  <line x1="90" y1="590" x2="920" y2="590" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- ===== BOXES ===== -->
+
+  <!-- synapse-api (ENTRY) -->
+  <rect x="390" y="74" width="180" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="480" y="97" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">synapse-api</text>
+  <text x="480" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">Axum + Tonic</text>
+
+  <!-- synapse-core (CORE) -->
+  <rect x="390" y="194" width="180" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="480" y="217" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">synapse-core</text>
+  <text x="480" y="235" text-anchor="middle" fill="#94a3b8" font-size="11">event loop</text>
+
+  <!-- LOGIC ROW: 4 boxes evenly spaced on one row -->
+  <!-- Order: scheduler, thinker, devices, agents -->
+  <!-- This order lets blue arrows (scheduler→thinker, thinker→devices) flow left-to-right -->
+
+  <!-- synapse-scheduler -->
+  <rect x="100" y="344" width="165" height="52" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="182" y="367" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">synapse-scheduler</text>
+  <text x="182" y="384" text-anchor="middle" fill="#818cf8" font-size="10">task queue + dispatch</text>
+
+  <!-- synapse-thinker -->
+  <rect x="300" y="344" width="165" height="52" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="382" y="367" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="700">synapse-thinker</text>
+  <text x="382" y="384" text-anchor="middle" fill="#818cf8" font-size="10">reasoning + planning</text>
+
+  <!-- synapse-devices -->
+  <rect x="500" y="344" width="165" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="582" y="367" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">synapse-devices</text>
+  <text x="582" y="384" text-anchor="middle" fill="#94a3b8" font-size="10">registry</text>
+
+  <!-- synapse-agents -->
+  <rect x="700" y="344" width="165" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="782" y="367" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">synapse-agents</text>
+  <text x="782" y="384" text-anchor="middle" fill="#94a3b8" font-size="10">LLM runners</text>
+
+  <!-- synapse-memory (DATA, wide) -->
+  <rect x="200" y="500" width="520" height="60" rx="10" fill="#422006" stroke="#d97706" stroke-width="1.5"/>
+  <text x="460" y="526" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">synapse-memory</text>
+  <text x="460" y="546" text-anchor="middle" fill="#fbbf24" font-size="11">storage + retrieval (owns SurrealDB)</text>
+
+  <!-- synapse-common (SHARED) -->
+  <rect x="340" y="648" width="220" height="52" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="450" y="671" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">synapse-common</text>
+  <text x="450" y="689" text-anchor="middle" fill="#94a3b8" font-size="11">types, errors, config</text>
+
+  <!-- ===== ARROWS ===== -->
+
+  <!-- ── GRAY: structural dependencies (core fans out to 4 logic crates) ── -->
+
+  <!-- api → core (straight down) -->
+  <line x1="480" y1="126" x2="480" y2="192" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+
+  <!-- core → scheduler (down-left, symmetric with core→agents) -->
+  <line x1="426" y1="246" x2="182" y2="342" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+
+  <!-- core → thinker (down, slight left) -->
+  <line x1="456" y1="246" x2="382" y2="342" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+
+  <!-- core → devices (down, slight right) -->
+  <line x1="498" y1="246" x2="582" y2="342" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+
+  <!-- core → agents (down-right, symmetric with core→scheduler) -->
+  <line x1="534" y1="246" x2="782" y2="342" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+
+  <!-- ── BLUE: logic-layer dependencies (short horizontal hops) ── -->
+
+  <!-- scheduler → thinker -->
+  <line x1="265" y1="370" x2="298" y2="370" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#ah-blue)"/>
+
+  <!-- thinker → devices -->
+  <line x1="465" y1="370" x2="498" y2="370" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#ah-blue)"/>
+
+  <!-- ── AMBER: data access (each logic crate → memory, spread entry points) ── -->
+
+  <!-- core → memory (L-route along left margin, avoids all boxes) -->
+  <path d="M 390 205 L 75 205 L 75 530 L 198 530" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="8,4" marker-end="url(#ah-amber)"/>
+
+  <!-- scheduler → memory (entry at left side of memory box) -->
+  <line x1="182" y1="396" x2="260" y2="498" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#ah-amber)"/>
+
+  <!-- thinker → memory (straight down, clean vertical) -->
+  <line x1="382" y1="396" x2="382" y2="498" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#ah-amber)"/>
+
+  <!-- devices → memory (slight left diagonal) -->
+  <line x1="582" y1="396" x2="540" y2="498" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#ah-amber)"/>
+
+  <!-- agents → memory (entry at right side of memory box) -->
+  <line x1="782" y1="396" x2="660" y2="498" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#ah-amber)"/>
+
+  <!-- ── DASHED GRAY: memory → common ── -->
+  <line x1="450" y1="560" x2="450" y2="646" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#ah-gray)"/>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="100" y="646" width="200" height="58" rx="6" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+  <line x1="112" y1="662" x2="140" y2="662" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah-gray)"/>
+  <text x="150" y="666" fill="#94a3b8" font-size="10">module dependency</text>
+
+  <line x1="112" y1="678" x2="140" y2="678" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#ah-amber)"/>
+  <text x="150" y="682" fill="#fbbf24" font-size="10">data access (→ Memory)</text>
+
+  <line x1="112" y1="694" x2="140" y2="694" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#ah-blue)"/>
+  <text x="150" y="698" fill="#93c5fd" font-size="10">logic-layer dependency</text>
+</svg>

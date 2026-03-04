@@ -1,0 +1,436 @@
+{
+  "kimi-latest": {
+    "path_decision": [
+      {
+        "run": 1,
+        "latency_s": 9.3,
+        "tokens": {
+          "prompt_tokens": 763,
+          "completion_tokens": 723
+        },
+        "raw_output": "{\n  \"path\": [\"root\", \"learning\", \"books\"],\n  \"create_nodes\": [\"designing-data-intensive-applications\"],\n  \"node_summary\": \"Finished reading 'Designing Data-Intensive Applications' by Martin Kleppmann. User rated it as a great book on distributed systems.\",\n  \"content_type\": \"event\",\n  \"tags\": [\"book\", \"distributed-systems\", \"completed\", \"martin-kleppmann\"]\n}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing-data-intensive-applications'], 'node_summary': \"Finished reading 'Designing Data-Intensive Applications' by Martin Kleppmann. User rated it as a great book on distributed systems.\", 'content_type': 'event', 'tags': ['book', 'distrib"
+      },
+      {
+        "run": 2,
+        "latency_s": 12.57,
+        "tokens": {
+          "prompt_tokens": 763,
+          "completion_tokens": 1024
+        },
+        "raw_output": "The user wants me to route a memory to the appropriate node in a graph structure. Let me analyze the input:\n\n\"I just finished reading 'Designing Data-Intensive Applications' by Martin Kleppmann. Great book on distributed systems.\"\n\nThis is about reading a book, which falls under \"learning\" category. Looking at the graph map:\n- \"learning\" has children: [\"courses\", \"books\", \"skills\"]\n\nSince this is about reading a book, the most appropriate path would be:\n- root -> learning -> books\n\nThe user fini",
+        "error": null,
+        "json_valid": false,
+        "schema_valid": false,
+        "schema_errors": [
+          "JSON parse error: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      {
+        "run": 3,
+        "latency_s": 14.1,
+        "tokens": {
+          "prompt_tokens": 763,
+          "completion_tokens": 1024
+        },
+        "raw_output": "The user wants me to route a memory to the appropriate node in a graph structure. Let me analyze the input:\n\n\"I just finished reading 'Designing Data-Intensive Applications' by Martin Kleppmann. Great book on distributed systems.\"\n\nThis is about reading a book, which falls under \"learning\" category. Looking at the graph map:\n- \"learning\" has children: [\"courses\", \"books\", \"skills\"]\n\nSince this is about reading a book, the most appropriate path would be:\n- root -> learning -> books\n\nThe user fini",
+        "error": null,
+        "json_valid": false,
+        "schema_valid": false,
+        "schema_errors": [
+          "JSON parse error: Expecting value: line 1 column 1 (char 0)"
+        ]
+      }
+    ],
+    "traversal_reasoning": [
+      {
+        "run": 1,
+        "latency_s": 14.35,
+        "tokens": {
+          "prompt_tokens": 759,
+          "completion_tokens": 1024
+        },
+        "raw_output": "The user wants me to act as a memory graph query planner. I need to analyze the query \"What have I been learning about for my work projects?\" and plan how to traverse the given graph map.\n\nLet me break down the query:\n- \"What have I been learning about\" \u2192 relates to the \"learning\" node\n- \"for my work projects\" \u2192 relates to \"work\" \u2192 \"projects\"\n\nSo I need to find connections between learning and work projects. Looking at the graph:\n\nRoot structure:\n- root \u2192 personal, work, learning\n- work \u2192 projec",
+        "error": null,
+        "json_valid": false,
+        "schema_valid": false,
+        "schema_errors": [
+          "JSON parse error: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      {
+        "run": 2,
+        "latency_s": 12.54,
+        "tokens": {
+          "prompt_tokens": 759,
+          "completion_tokens": 1024
+        },
+        "raw_output": "The user wants me to plan a graph traversal to answer the query \"What have I been learning about for my work projects?\"\n\nLet me analyze the query:\n- It's asking about \"learning\" related to \"work projects\"\n- This suggests a connection between the \"learning\" branch and \"work\" -> \"projects\" branch\n\nLooking at the graph structure:\n- root has children: personal, work, learning\n- work has children: projects, meetings, goals\n- projects has children: cognito, dashboard\n- learning has children: courses, ",
+        "error": null,
+        "json_valid": false,
+        "schema_valid": false,
+        "schema_errors": [
+          "JSON parse error: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      {
+        "run": 3,
+        "latency_s": 16.06,
+        "tokens": {
+          "prompt_tokens": 759,
+          "completion_tokens": 1024
+        },
+        "raw_output": "The user wants me to act as a memory graph query planner. I need to analyze the query \"What have I been learning about for my work projects?\" and the provided graph map, then create a traversal plan in the specified JSON format.\n\nLet me break down the query:\n- \"What have I been learning about\" \u2192 relates to the \"learning\" node (courses, books, skills)\n- \"for my work projects\" \u2192 relates to \"work\" \u2192 \"projects\" \u2192 \"cognito\", \"dashboard\"\n\nThe query is asking for connections between learning and work p",
+        "error": null,
+        "json_valid": false,
+        "schema_valid": false,
+        "schema_errors": [
+          "JSON parse error: Expecting value: line 1 column 1 (char 0)"
+        ]
+      }
+    ],
+    "summarization": [
+      {
+        "run": 1,
+        "latency_s": 5.42,
+        "tokens": {
+          "prompt_tokens": 613,
+          "completion_tokens": 430
+        },
+        "raw_output": "Cognito memory module will use a Neo4j knowledge graph with Redis caching layer. LLM handles routing, traversal planning, and node summarization, with full implementation estimated at three sprints.",
+        "error": null
+      },
+      {
+        "run": 2,
+        "latency_s": 6.26,
+        "tokens": {
+          "prompt_tokens": 613,
+          "completion_tokens": 460
+        },
+        "raw_output": "Team decided on a Neo4j knowledge graph with Redis cache for the Cognito memory module. The LLM will manage information routing, query traversal, and node summarization across the estimated three-sprint timeline.",
+        "error": null
+      },
+      {
+        "run": 3,
+        "latency_s": 10.15,
+        "tokens": {
+          "prompt_tokens": 613,
+          "completion_tokens": 713
+        },
+        "raw_output": "Team selected a two-layer Neo4j and Redis architecture for the Cognito memory module, leveraging LLMs for data routing and query traversal, with implementation estimated at three sprints.",
+        "error": null
+      }
+    ]
+  },
+  "glm-flash-experimental": {
+    "path_decision": [
+      {
+        "run": 1,
+        "latency_s": 7.78,
+        "error": "'NoneType' object has no attribute 'strip'"
+      },
+      {
+        "run": 2,
+        "latency_s": 7.62,
+        "error": "'NoneType' object has no attribute 'strip'"
+      },
+      {
+        "run": 3,
+        "latency_s": 7.85,
+        "error": "'NoneType' object has no attribute 'strip'"
+      }
+    ],
+    "traversal_reasoning": [
+      {
+        "run": 1,
+        "latency_s": 7.81,
+        "error": "'NoneType' object has no attribute 'strip'"
+      },
+      {
+        "run": 2,
+        "latency_s": 8.29,
+        "error": "'NoneType' object has no attribute 'strip'"
+      },
+      {
+        "run": 3,
+        "latency_s": 8.01,
+        "error": "'NoneType' object has no attribute 'strip'"
+      }
+    ],
+    "summarization": [
+      {
+        "run": 1,
+        "latency_s": 7.66,
+        "error": "'NoneType' object has no attribute 'strip'"
+      },
+      {
+        "run": 2,
+        "latency_s": 6.43,
+        "tokens": {
+          "prompt_tokens": 170,
+          "completion_tokens": 845
+        },
+        "raw_output": "The team selected a Neo4j knowledge graph with a Redis cache for the Cognito memory module, using an LLM for routing and summarization. Implementation is estimated for three sprints.",
+        "error": null
+      },
+      {
+        "run": 3,
+        "latency_s": 6.69,
+        "tokens": {
+          "prompt_tokens": 170,
+          "completion_tokens": 890
+        },
+        "raw_output": "The team plans to implement a Cognito memory module using a Neo4j knowledge graph and Redis cache, utilizing an LLM for routing and summarization over three sprints.",
+        "error": null
+      }
+    ]
+  },
+  "glm-latest": {
+    "path_decision": [
+      {
+        "run": 1,
+        "latency_s": 8.69,
+        "tokens": {
+          "prompt_tokens": 697,
+          "completion_tokens": 372
+        },
+        "raw_output": "{\n  \"path\": [\"root\", \"learning\", \"books\"],\n  \"create_nodes\": [\"designing_data_intensive_applications\"],\n  \"node_summary\": \"Read 'Designing Data-Intensive Applications' by Martin Kleppmann - a book on distributed systems\",\n  \"content_type\": \"event\",\n  \"tags\": [\"book\", \"distributed-systems\", \"reading\", \"completed\"]\n}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing_data_intensive_applications'], 'node_summary': \"Read 'Designing Data-Intensive Applications' by Martin Kleppmann - a book on distributed systems\", 'content_type': 'event', 'tags': ['book', 'distributed-systems', 'reading', 'complete"
+      },
+      {
+        "run": 2,
+        "latency_s": 14.7,
+        "tokens": {
+          "prompt_tokens": 697,
+          "completion_tokens": 412
+        },
+        "raw_output": "```json\n{\n  \"path\": [\"root\", \"learning\", \"books\"],\n  \"create_nodes\": [\"designing-data-intensive-applications\"],\n  \"node_summary\": \"Book by Martin Kleppmann on distributed systems - recently completed\",\n  \"content_type\": \"event\",\n  \"tags\": [\"distributed-systems\", \"book\", \"completed\", \"martin-kleppmann\"]\n}\n```",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing-data-intensive-applications'], 'node_summary': 'Book by Martin Kleppmann on distributed systems - recently completed', 'content_type': 'event', 'tags': ['distributed-systems', 'book', 'completed', 'martin-kleppmann']}"
+      },
+      {
+        "run": 3,
+        "latency_s": 5.69,
+        "tokens": {
+          "prompt_tokens": 697,
+          "completion_tokens": 267
+        },
+        "raw_output": "```json\n{\n  \"path\": [\"root\", \"learning\", \"books\"],\n  \"create_nodes\": [\"designing_data_intensive_applications\"],\n  \"node_summary\": \"Book by Martin Kleppmann on distributed systems - completed reading\",\n  \"content_type\": \"event\",\n  \"tags\": [\"book\", \"distributed-systems\", \"completed\", \"technical\"]\n}\n```",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing_data_intensive_applications'], 'node_summary': 'Book by Martin Kleppmann on distributed systems - completed reading', 'content_type': 'event', 'tags': ['book', 'distributed-systems', 'completed', 'technical']}"
+      }
+    ],
+    "traversal_reasoning": [
+      {
+        "run": 1,
+        "latency_s": 13.88,
+        "tokens": {
+          "prompt_tokens": 689,
+          "completion_tokens": 691
+        },
+        "raw_output": "{\n  \"traversal_plan\": [\n    {\"node\": \"root\", \"action\": \"visit\", \"reason\": \"Starting point to access all branches\"},\n    {\"node\": \"root\", \"action\": \"expand\", \"reason\": \"Need to see top-level categories to find work and learning\"},\n    {\"node\": \"work\", \"action\": \"visit\", \"reason\": \"Query mentions work projects\"},\n    {\"node\": \"work\", \"action\": \"expand\", \"reason\": \"Need to access projects subtree\"},\n    {\"node\": \"projects\", \"action\": \"visit\", \"reason\": \"Query specifically asks about work projects\"}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'visit', 'reason': 'Starting point to access all branches'}, {'node': 'root', 'action': 'expand', 'reason': 'Need to see top-level categories to find work and learning'}, {'node': 'work', 'action': 'visit', 'reason': 'Query mentions work projects'}, {'n"
+      },
+      {
+        "run": 2,
+        "latency_s": 14.17,
+        "tokens": {
+          "prompt_tokens": 689,
+          "completion_tokens": 692
+        },
+        "raw_output": "{\n  \"traversal_plan\": [\n    {\"node\": \"root\", \"action\": \"expand\", \"reason\": \"Start point to access both work and learning branches\"},\n    {\"node\": \"work\", \"action\": \"visit\", \"reason\": \"Query mentions work projects, need to access work branch\"},\n    {\"node\": \"projects\", \"action\": \"expand\", \"reason\": \"Need to identify specific work projects to cross-reference with learning\"},\n    {\"node\": \"cognito\", \"action\": \"visit\", \"reason\": \"AI memory system project may have learning connections\"},\n    {\"node\":",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'expand', 'reason': 'Start point to access both work and learning branches'}, {'node': 'work', 'action': 'visit', 'reason': 'Query mentions work projects, need to access work branch'}, {'node': 'projects', 'action': 'expand', 'reason': 'Need to identify"
+      },
+      {
+        "run": 3,
+        "latency_s": 10.66,
+        "tokens": {
+          "prompt_tokens": 689,
+          "completion_tokens": 507
+        },
+        "raw_output": "{\n  \"traversal_plan\": [\n    {\"node\": \"root\", \"action\": \"visit\", \"reason\": \"Entry point to access all memory branches\"},\n    {\"node\": \"work\", \"action\": \"visit\", \"reason\": \"Query mentions work projects, need to access work branch\"},\n    {\"node\": \"projects\", \"action\": \"expand\", \"reason\": \"Need to identify specific work projects to match against learning\"},\n    {\"node\": \"cognito\", \"action\": \"visit\", \"reason\": \"Active project that may have associated learning\"},\n    {\"node\": \"learning\", \"action\": \"vi",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'visit', 'reason': 'Entry point to access all memory branches'}, {'node': 'work', 'action': 'visit', 'reason': 'Query mentions work projects, need to access work branch'}, {'node': 'projects', 'action': 'expand', 'reason': 'Need to identify specific wor"
+      }
+    ],
+    "summarization": [
+      {
+        "run": 1,
+        "latency_s": 3.4,
+        "tokens": {
+          "prompt_tokens": 549,
+          "completion_tokens": 166
+        },
+        "raw_output": "The team planned a Cognito memory module using Neo4j knowledge graph with Redis cache, where LLM handles routing, traversal, and summarization, estimated at 3 sprints.",
+        "error": null
+      },
+      {
+        "run": 2,
+        "latency_s": 3.5,
+        "tokens": {
+          "prompt_tokens": 549,
+          "completion_tokens": 172
+        },
+        "raw_output": "The team planned a Cognito memory module using Neo4j knowledge graph with Redis caching, where LLM handles routing, traversal, and summarization, estimated at 3 sprints starting with schema and CRUD operations.",
+        "error": null
+      },
+      {
+        "run": 3,
+        "latency_s": 3.72,
+        "tokens": {
+          "prompt_tokens": 549,
+          "completion_tokens": 170
+        },
+        "raw_output": "Team decided on a two-layer Cognito memory architecture using Neo4j knowledge graph for persistent storage and Redis for fast caching, with LLM handling routing, traversal, and summarization\u2014estimated at 3 sprints.",
+        "error": null
+      }
+    ]
+  },
+  "open-fast": {
+    "path_decision": [
+      {
+        "run": 1,
+        "latency_s": 3.53,
+        "tokens": {
+          "prompt_tokens": 349,
+          "completion_tokens": 224
+        },
+        "raw_output": "{\"path\": [\"root\", \"learning\", \"books\"], \"create_nodes\": [\"designing-data-intensive-applications\"], \"node_summary\": \"Book about distributed systems and data-intensive applications by Martin Kleppmann\", \"content_type\": \"event\", \"tags\": [\"book\", \"distributed-systems\", \"technology\", \"learning\"]}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing-data-intensive-applications'], 'node_summary': 'Book about distributed systems and data-intensive applications by Martin Kleppmann', 'content_type': 'event', 'tags': ['book', 'distributed-systems', 'technology', 'learning']}"
+      },
+      {
+        "run": 2,
+        "latency_s": 4.91,
+        "tokens": {
+          "prompt_tokens": 349,
+          "completion_tokens": 317
+        },
+        "raw_output": "{\"path\":[\"root\",\"learning\",\"books\"],\"create_nodes\":[\"designing-data-intensive-applications\"],\"node_summary\":\"Book on distributed systems and data-intensive applications by Martin Kleppmann\",\"content_type\":\"event\",\"tags\":[\"book\",\"distributed-systems\",\"technology\",\"learning\"]}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books'], 'create_nodes': ['designing-data-intensive-applications'], 'node_summary': 'Book on distributed systems and data-intensive applications by Martin Kleppmann', 'content_type': 'event', 'tags': ['book', 'distributed-systems', 'technology', 'learning']}"
+      },
+      {
+        "run": 3,
+        "latency_s": 8.14,
+        "tokens": {
+          "prompt_tokens": 349,
+          "completion_tokens": 537
+        },
+        "raw_output": "{\"path\":[\"root\",\"learning\",\"books\",\"designing_data_intensive_applications\"],\"create_nodes\":[\"designing_data_intensive_applications\"],\"node_summary\":\"Book on distributed systems and data-intensive applications by Martin Kleppmann\",\"content_type\":\"event\",\"tags\":[\"book\",\"distributed systems\",\"learning\",\"technology\"]}",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'path': ['root', 'learning', 'books', 'designing_data_intensive_applications'], 'create_nodes': ['designing_data_intensive_applications'], 'node_summary': 'Book on distributed systems and data-intensive applications by Martin Kleppmann', 'content_type': 'event', 'tags': ['book', 'distributed system"
+      }
+    ],
+    "traversal_reasoning": [
+      {
+        "run": 1,
+        "latency_s": 9.2,
+        "tokens": {
+          "prompt_tokens": 344,
+          "completion_tokens": 609
+        },
+        "raw_output": "{\"traversal_plan\":[{\"node\":\"root\",\"action\":\"visit\",\"reason\":\"Starting point to access all branches\"},{\"node\":\"work\",\"action\":\"expand\",\"reason\":\"Need to access work projects mentioned in query\"},{\"node\":\"projects\",\"action\":\"expand\",\"reason\":\"Contains the work projects to understand context\"},{\"node\":\"cognito\",\"action\":\"expand\",\"reason\":\"Specific project to understand what learning relates to it\"},{\"node\":\"learning\",\"action\":\"expand\",\"reason\":\"Primary target - contains learning information to find",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'visit', 'reason': 'Starting point to access all branches'}, {'node': 'work', 'action': 'expand', 'reason': 'Need to access work projects mentioned in query'}, {'node': 'projects', 'action': 'expand', 'reason': 'Contains the work projects to understand "
+      },
+      {
+        "run": 2,
+        "latency_s": 8.38,
+        "tokens": {
+          "prompt_tokens": 344,
+          "completion_tokens": 617
+        },
+        "raw_output": "{\"traversal_plan\": [{\"node\": \"root\", \"action\": \"visit\", \"reason\": \"Starting point of the graph\"}, {\"node\": \"work\", \"action\": \"expand\", \"reason\": \"Need to access work-related information to find projects\"}, {\"node\": \"projects\", \"action\": \"expand\", \"reason\": \"To identify work projects that learning relates to\"}, {\"node\": \"cognito\", \"action\": \"visit\", \"reason\": \"Project details may indicate what learning topics are relevant\"}, {\"node\": \"learning\", \"action\": \"expand\", \"reason\": \"To find learning inf",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'visit', 'reason': 'Starting point of the graph'}, {'node': 'work', 'action': 'expand', 'reason': 'Need to access work-related information to find projects'}, {'node': 'projects', 'action': 'expand', 'reason': 'To identify work projects that learning re"
+      },
+      {
+        "run": 3,
+        "latency_s": 6.59,
+        "tokens": {
+          "prompt_tokens": 344,
+          "completion_tokens": 484
+        },
+        "raw_output": "{\"traversal_plan\":[{\"node\":\"root\",\"action\":\"visit\",\"reason\":\"Starting point to access all branches of the memory graph\"},{\"node\":\"work\",\"action\":\"expand\",\"reason\":\"Need to access work-related information to understand projects context\"},{\"node\":\"projects\",\"action\":\"expand\",\"reason\":\"Identifies the specific work projects that learning might relate to\"},{\"node\":\"learning\",\"action\":\"expand\",\"reason\":\"Main branch containing learning information (courses, books, skills)\"},{\"node\":\"skills\",\"action\":\"v",
+        "error": null,
+        "json_valid": true,
+        "schema_valid": true,
+        "schema_errors": [],
+        "parsed_json": "{'traversal_plan': [{'node': 'root', 'action': 'visit', 'reason': 'Starting point to access all branches of the memory graph'}, {'node': 'work', 'action': 'expand', 'reason': 'Need to access work-related information to understand projects context'}, {'node': 'projects', 'action': 'expand', 'reason':"
+      }
+    ],
+    "summarization": [
+      {
+        "run": 1,
+        "latency_s": 7.33,
+        "tokens": {
+          "prompt_tokens": 200,
+          "completion_tokens": 535
+        },
+        "raw_output": "Team decided to implement Cognito's memory module using a Neo4j knowledge graph with Redis cache, using the LLM for routing and summarization. Implementation will take 3 sprints, starting with schema and CRUD.",
+        "error": null
+      },
+      {
+        "run": 2,
+        "latency_s": 3.79,
+        "tokens": {
+          "prompt_tokens": 200,
+          "completion_tokens": 271
+        },
+        "raw_output": "Team decided to implement Cognito's memory module as a knowledge graph using Neo4j with Redis caching, using the LLM for routing and summarization, estimated at 3 sprints.",
+        "error": null
+      },
+      {
+        "run": 3,
+        "latency_s": 4.15,
+        "tokens": {
+          "prompt_tokens": 200,
+          "completion_tokens": 293
+        },
+        "raw_output": "Team decided to implement Cognito's memory module as a knowledge graph using Neo4j with Redis caching, where the LLM will handle routing, traversal, and summarization across an estimated 3-sprint timeline.",
+        "error": null
+      }
+    ]
+  }
+}

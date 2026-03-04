@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#64748b"/>
+    </marker>
+    <marker id="ah-grn" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#22c55e"/>
+    </marker>
+    <marker id="ah-red" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#ef4444"/>
+    </marker>
+    <marker id="ah-amb" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="400" rx="16" fill="#0f172a"/>
+
+  <g transform="translate(0, 16)">
+  <!-- Title -->
+  <text x="440" y="28" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600" letter-spacing="0.5">Task State Machine</text>
+
+  <!-- ===== START DOT ===== -->
+  <circle cx="42" cy="185" r="7" fill="#64748b"/>
+
+  <!-- ===== STATES ===== -->
+
+  <!-- Pending -->
+  <rect x="76" y="163" width="124" height="44" rx="20" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="138" y="190" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Pending</text>
+
+  <!-- Blocked (above Pending) -->
+  <rect x="76" y="50" width="124" height="44" rx="20" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="138" y="77" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Blocked</text>
+
+  <!-- Assigned -->
+  <rect x="268" y="163" width="124" height="44" rx="20" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="330" y="190" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Assigned</text>
+
+  <!-- Running (indigo — active) -->
+  <rect x="456" y="163" width="124" height="44" rx="20" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="518" y="190" text-anchor="middle" fill="#c7d2fe" font-size="12" font-weight="600">Running</text>
+
+  <!-- Done (green — success) -->
+  <rect x="646" y="163" width="124" height="44" rx="20" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="708" y="190" text-anchor="middle" fill="#86efac" font-size="12" font-weight="600">Done</text>
+
+  <!-- Failed (red — error) -->
+  <rect x="456" y="275" width="124" height="44" rx="20" fill="#2a0a0a" stroke="#ef4444" stroke-width="1"/>
+  <text x="518" y="302" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="600">Failed</text>
+
+  <!-- ===== END DOTS (bullseye) ===== -->
+
+  <!-- Done end -->
+  <circle cx="808" cy="185" r="9" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="808" cy="185" r="5" fill="#64748b"/>
+
+  <!-- Failed end -->
+  <circle cx="666" cy="297" r="9" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="666" cy="297" r="5" fill="#64748b"/>
+
+  <!-- ===== ARROWS ===== -->
+
+  <!-- 1. Start → Pending -->
+  <line x1="50" y1="185" x2="74" y2="185" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="62" y="176" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">created</text>
+
+  <!-- 2. Pending → Blocked (left parallel arrow, going up) -->
+  <line x1="126" y1="163" x2="126" y2="96" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="108" y="130" text-anchor="end" fill="#94a3b8" font-size="9" font-style="italic">unmet deps</text>
+
+  <!-- 3. Blocked → Pending (right parallel arrow, going down) -->
+  <line x1="150" y1="94" x2="150" y2="161" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="168" y="130" fill="#94a3b8" font-size="9" font-style="italic">deps resolved</text>
+
+  <!-- 4. Pending → Assigned -->
+  <line x1="200" y1="185" x2="266" y2="185" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="233" y="178" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">picks agent</text>
+
+  <!-- 5. Assigned → Running -->
+  <line x1="392" y1="185" x2="454" y2="185" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="423" y="178" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">starts work</text>
+
+  <!-- 6. Running → Done (green — success) -->
+  <line x1="580" y1="185" x2="644" y2="185" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-grn)"/>
+  <text x="612" y="178" text-anchor="middle" fill="#4ade80" font-size="9" font-style="italic">success</text>
+
+  <!-- 7. Done → End -->
+  <line x1="770" y1="185" x2="798" y2="185" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- 8. Running → Failed (red — error) -->
+  <line x1="518" y1="207" x2="518" y2="273" stroke="#ef4444" stroke-width="1.4" marker-end="url(#ah-red)"/>
+  <text x="536" y="244" fill="#fca5a5" font-size="9" font-style="italic">error</text>
+
+  <!-- 9. Failed → Pending (retry, amber dashed, L-shaped path under everything) -->
+  <path d="M 518 319 L 518 348 L 138 348 L 138 209"
+        fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#ah-amb)"/>
+  <text x="328" y="362" text-anchor="middle" fill="#fbbf24" font-size="9" font-style="italic">retry (max 3)</text>
+
+  <!-- 10. Failed → End (retries exhausted) -->
+  <line x1="580" y1="297" x2="656" y2="297" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="618" y="290" text-anchor="middle" fill="#94a3b8" font-size="9" font-style="italic">retries exhausted</text>
+
+  </g>
+</svg>

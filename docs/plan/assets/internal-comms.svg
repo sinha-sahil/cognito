@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 530" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <!-- Blue arrows (mpsc) — forward and reverse for bidirectional -->
+    <marker id="ah-b" viewBox="0 0 10 7" refX="9" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#3b82f6"/>
+    </marker>
+    <marker id="ah-b-rev" viewBox="0 0 10 7" refX="1" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M10 0.5 L0 3.5 L10 6.5z" fill="#3b82f6"/>
+    </marker>
+    <!-- Amber arrows (fn call) -->
+    <marker id="ah-a" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#f59e0b"/>
+    </marker>
+    <!-- Green arrows (WebSocket) -->
+    <marker id="ah-g" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="880" height="530" rx="16" fill="#0f172a"/>
+
+  <g transform="translate(0, 16)">
+  <!-- Title -->
+  <text x="440" y="30" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600" letter-spacing="0.5">Internal Communication</text>
+
+  <!-- ===== ROW 0: Core ===== -->
+  <rect x="370" y="50" width="140" height="48" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="440" y="72" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Core</text>
+  <text x="440" y="88" text-anchor="middle" fill="#94a3b8" font-size="10">event loop</text>
+
+  <!-- ===== ROW 1: Thinker + Devices ===== -->
+  <!-- Thinker (indigo — reasoning) -->
+  <rect x="130" y="166" width="160" height="48" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="210" y="188" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">Thinker</text>
+  <text x="210" y="204" text-anchor="middle" fill="#818cf8" font-size="10">reasoning</text>
+
+  <!-- Devices -->
+  <rect x="590" y="166" width="160" height="48" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="670" y="188" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Devices</text>
+  <text x="670" y="204" text-anchor="middle" fill="#94a3b8" font-size="10">registry</text>
+
+  <!-- ===== ROW 2: Scheduler + Agents + Sidecars ===== -->
+  <!-- Scheduler (indigo — execution) -->
+  <rect x="50" y="290" width="160" height="48" rx="8" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="130" y="312" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">Scheduler</text>
+  <text x="130" y="328" text-anchor="middle" fill="#818cf8" font-size="10">queue + dispatch</text>
+
+  <!-- Agents -->
+  <rect x="360" y="290" width="160" height="48" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="440" y="312" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Agent Pool</text>
+  <text x="440" y="328" text-anchor="middle" fill="#94a3b8" font-size="10">local LLM runners</text>
+
+  <!-- Sidecars -->
+  <rect x="630" y="290" width="160" height="48" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1"/>
+  <text x="710" y="312" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700">Sidecars</text>
+  <text x="710" y="328" text-anchor="middle" fill="#94a3b8" font-size="10">via WebSocket</text>
+
+  <!-- ===== ROW 3: Memory (wide bar) ===== -->
+  <rect x="100" y="402" width="640" height="52" rx="10" fill="#422006" stroke="#d97706" stroke-width="1.5"/>
+  <text x="420" y="426" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">Memory</text>
+  <text x="420" y="444" text-anchor="middle" fill="#fbbf24" font-size="11">Arc&lt;dyn MemoryStore&gt;  —  owns SurrealDB</text>
+
+  <!-- ===== MPSC ARROWS (blue) ===== -->
+
+  <!-- Core ↔ Thinker (bidirectional) -->
+  <line x1="400" y1="98" x2="262" y2="164" stroke="#3b82f6" stroke-width="1.4"
+        marker-start="url(#ah-b-rev)" marker-end="url(#ah-b)"/>
+  <text x="316" y="122" fill="#60a5fa" font-size="9" font-weight="600">mpsc</text>
+
+  <!-- Core ↔ Devices (bidirectional) -->
+  <line x1="480" y1="98" x2="618" y2="164" stroke="#3b82f6" stroke-width="1.4"
+        marker-start="url(#ah-b-rev)" marker-end="url(#ah-b)"/>
+  <text x="562" y="122" fill="#60a5fa" font-size="9" font-weight="600">mpsc</text>
+
+  <!-- Thinker ↔ Devices (bidirectional, horizontal) -->
+  <line x1="290" y1="186" x2="590" y2="186" stroke="#3b82f6" stroke-width="1.4"
+        marker-start="url(#ah-b-rev)" marker-end="url(#ah-b)"/>
+  <text x="440" y="180" fill="#60a5fa" font-size="9" font-weight="600">mpsc (device/load query)</text>
+
+  <!-- Thinker → Scheduler (unidirectional) -->
+  <line x1="182" y1="214" x2="142" y2="288" stroke="#3b82f6" stroke-width="1.4"
+        marker-end="url(#ah-b)"/>
+  <text x="142" y="254" fill="#60a5fa" font-size="9" font-weight="600">mpsc</text>
+
+  <!-- Scheduler ↔ Agents (bidirectional, horizontal) -->
+  <line x1="210" y1="310" x2="360" y2="310" stroke="#3b82f6" stroke-width="1.4"
+        marker-start="url(#ah-b-rev)" marker-end="url(#ah-b)"/>
+  <text x="285" y="303" fill="#60a5fa" font-size="9" font-weight="600">mpsc</text>
+
+  <!-- ===== WEBSOCKET ARROW (green) ===== -->
+  <!-- Scheduler → Sidecars: routed through the gap above row 2 to avoid crossing Agents box -->
+  <path d="M 210 296 L 236 296 L 236 264 L 710 264 L 710 288"
+        fill="none" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+  <text x="474" y="258" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="600">WebSocket (task push + results)</text>
+
+  <!-- ===== FN CALL ARROWS (amber, dashed) ===== -->
+
+  <!-- Thinker → Memory -->
+  <line x1="210" y1="214" x2="210" y2="400" stroke="#f59e0b" stroke-width="1.2"
+        stroke-dasharray="8,4" marker-end="url(#ah-a)"/>
+
+  <!-- Scheduler → Memory -->
+  <line x1="130" y1="338" x2="130" y2="400" stroke="#f59e0b" stroke-width="1.2"
+        stroke-dasharray="8,4" marker-end="url(#ah-a)"/>
+
+  <!-- Agents → Memory -->
+  <line x1="440" y1="338" x2="440" y2="400" stroke="#f59e0b" stroke-width="1.2"
+        stroke-dasharray="8,4" marker-end="url(#ah-a)"/>
+
+  <!-- Devices → Memory -->
+  <line x1="670" y1="214" x2="670" y2="400" stroke="#f59e0b" stroke-width="1.2"
+        stroke-dasharray="8,4" marker-end="url(#ah-a)"/>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="60" y="466" width="720" height="24" rx="4" fill="none"/>
+
+  <!-- mpsc -->
+  <line x1="72" y1="478" x2="100" y2="478" stroke="#3b82f6" stroke-width="1.4" marker-end="url(#ah-b)"/>
+  <text x="108" y="482" fill="#60a5fa" font-size="10">mpsc channel</text>
+
+  <!-- fn call -->
+  <line x1="268" y1="478" x2="296" y2="478" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="8,4" marker-end="url(#ah-a)"/>
+  <text x="304" y="482" fill="#fbbf24" font-size="10">fn call (Arc&lt;dyn MemoryStore&gt;)</text>
+
+  <!-- WebSocket -->
+  <line x1="558" y1="478" x2="586" y2="478" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+  <text x="594" y="482" fill="#4ade80" font-size="10">WebSocket</text>
+  </g>
+</svg>

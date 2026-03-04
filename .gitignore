@@ -1,0 +1,56 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+
+# Environment / secrets
+.env
+**/.env
+!**/.env.example
+
+# Node / npm
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# SvelteKit / Vite
+dashboard/.svelte-kit/
+dashboard/build/
+dashboard/.env
+dashboard/.env.*
+!dashboard/.env.example
+
+# Database / storage
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/

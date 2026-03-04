@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Inter, -apple-system, system-ui, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#64748b"/>
+    </marker>
+    <marker id="ah-g" viewBox="0 0 10 7" refX="10" refY="3.5" markerWidth="8" markerHeight="6" orient="auto">
+      <path d="M0 0.5 L10 3.5 L0 6.5z" fill="#22c55e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="500" rx="16" fill="#0f172a"/>
+
+  <g transform="translate(0, 16)">
+  <!-- Title -->
+  <text x="480" y="30" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="600" letter-spacing="0.5">Thinker — Placement Logic</text>
+
+  <!-- ===== ROW 0: TaskPlan ===== -->
+  <rect x="400" y="46" width="160" height="40" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="480" y="71" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="600">TaskPlan</text>
+
+  <!-- Arrow: TaskPlan → Diamond -->
+  <line x1="480" y1="86" x2="480" y2="110" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- ===== ROW 1: Decision Diamond ===== -->
+  <polygon points="480,110 546,148 480,186 414,148" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="480" y="144" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="600">What does</text>
+  <text x="480" y="158" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="600">it need?</text>
+
+  <!-- Fan-out arrows to 4 category boxes -->
+  <!-- GPU: from left vertex -->
+  <line x1="414" y1="148" x2="196" y2="218" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <!-- CPU: from bottom-left edge -->
+  <line x1="450" y1="184" x2="356" y2="218" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <!-- Display: from bottom-right edge -->
+  <line x1="510" y1="184" x2="576" y2="218" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <!-- Heavy: from right vertex -->
+  <line x1="546" y1="148" x2="724" y2="218" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- ===== ROW 2: Category Boxes ===== -->
+  <!-- GPU Inference -->
+  <rect x="44" y="220" width="160" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="124" y="244" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">GPU inference</text>
+
+  <!-- CPU-only -->
+  <rect x="268" y="220" width="160" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="348" y="244" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">CPU-only work</text>
+
+  <!-- Display / notify -->
+  <rect x="492" y="220" width="160" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="572" y="244" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Display / notify</text>
+
+  <!-- Heavy reasoning -->
+  <rect x="716" y="220" width="160" height="38" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="796" y="244" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="600">Heavy reasoning</text>
+
+  <!-- ===== COLUMN 1 (GPU): Sub-diamond ===== -->
+  <!-- Arrow: GPU box → sub-diamond -->
+  <line x1="124" y1="258" x2="124" y2="282" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+
+  <!-- Sub-diamond: "Local busy?" -->
+  <polygon points="124,282 172,312 124,342 76,312" fill="#1e1b4b" stroke="#4338ca" stroke-width="1"/>
+  <text x="124" y="309" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="600">Local</text>
+  <text x="124" y="321" text-anchor="middle" fill="#c7d2fe" font-size="10" font-weight="600">busy?</text>
+
+  <!-- "no" → Local (GPU): L-shaped green arrow -->
+  <path d="M 76 312 L 58 312 L 58 388" fill="none" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+  <text x="48" y="308" fill="#94a3b8" font-size="10">no</text>
+
+  <!-- "yes" → Sidecar (GPU): L-shaped green arrow -->
+  <path d="M 172 312 L 192 312 L 192 388" fill="none" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+  <text x="198" y="308" fill="#94a3b8" font-size="10">yes</text>
+
+  <!-- GPU target: Local -->
+  <rect x="8" y="390" width="100" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="58" y="410" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Local</text>
+  <text x="58" y="425" text-anchor="middle" fill="#4ade80" font-size="10">(GPU)</text>
+
+  <!-- GPU target: Sidecar -->
+  <rect x="120" y="390" width="144" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="192" y="410" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Sidecar</text>
+  <text x="192" y="425" text-anchor="middle" fill="#4ade80" font-size="10">(GPU device)</text>
+
+  <!-- ===== COLUMN 2 (CPU): Primary + fallback ===== -->
+  <!-- Primary arrow: solid green -->
+  <line x1="326" y1="258" x2="326" y2="388" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+
+  <!-- Fallback arrow: dashed green -->
+  <line x1="370" y1="258" x2="418" y2="388" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#ah-g)"/>
+  <text x="406" y="330" fill="#64748b" font-size="9" font-style="italic">if overloaded</text>
+
+  <!-- CPU target: Local (primary) -->
+  <rect x="276" y="390" width="100" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="326" y="417" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Local</text>
+
+  <!-- CPU target: Sidecar (fallback) -->
+  <rect x="386" y="390" width="112" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="442" y="410" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Sidecar</text>
+  <text x="442" y="425" text-anchor="middle" fill="#4ade80" font-size="10">(any online)</text>
+
+  <!-- ===== COLUMN 3 (Display): Direct ===== -->
+  <line x1="572" y1="258" x2="572" y2="388" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+
+  <rect x="506" y="390" width="132" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="572" y="410" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Sidecar</text>
+  <text x="572" y="425" text-anchor="middle" fill="#4ade80" font-size="10">(phone / tablet)</text>
+
+  <!-- ===== COLUMN 4 (Heavy): Direct ===== -->
+  <line x1="796" y1="258" x2="796" y2="388" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+
+  <rect x="730" y="390" width="132" height="44" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="796" y="410" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">Cloud</text>
+  <text x="796" y="425" text-anchor="middle" fill="#4ade80" font-size="10">(remote)</text>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="680" y="448" width="260" height="18" rx="4" fill="none"/>
+  <line x1="690" y1="458" x2="710" y2="458" stroke="#64748b" stroke-width="1.4" marker-end="url(#ah)"/>
+  <text x="718" y="462" fill="#94a3b8" font-size="9">structural flow</text>
+  <line x1="800" y1="458" x2="820" y2="458" stroke="#22c55e" stroke-width="1.4" marker-end="url(#ah-g)"/>
+  <text x="828" y="462" fill="#94a3b8" font-size="9">routing to target</text>
+  </g>
+</svg>

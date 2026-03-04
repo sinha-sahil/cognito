@@ -1,0 +1,442 @@
+{
+  "kimi-latest": {
+    "structured_json": {
+      "status": "PARTIAL",
+      "latency_ms": 12820,
+      "valid_json": false,
+      "schema_valid": false,
+      "path": null,
+      "confidence": null,
+      "usage": {
+        "input": 802,
+        "output": 1024,
+        "total": 1826
+      },
+      "raw_preview": "{\"reasoning\":\"The memory contains user preferences specific to VS Code (an editor/IDE). The hierarchical path should categorize this as: (1) a preference type node, (2"
+    },
+    "traversal_reasoning": {
+      "status": "PASS",
+      "latency_ms": 8148,
+      "schema_valid": true,
+      "strategy": "targeted",
+      "paths_found": 6,
+      "found_editor_prefs": true,
+      "found_skills": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 949,
+        "output": 648,
+        "total": 1597
+      },
+      "raw_preview": "{\"query_interpretation\":\"The user is asking about the complete programming environment and tooling configuration specifically for TypeScript development, which encompasses editor settings, operating s..."
+    },
+    "summarization": {
+      "status": "PASS",
+      "latency_ms": 6459,
+      "response_length": 568,
+      "mentions_cognito": true,
+      "mentions_typescript": true,
+      "mentions_llm": true,
+      "has_bullet_format": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 758,
+        "output": 512,
+        "total": 1270
+      },
+      "raw_preview": " - Building **Cognito**, an AI-powered memory system using hierarchical graph structures; uses **TypeScript** and **SvelteKit** (prefers Svelte over React for simplicity/performance)\n- **Cost-conscious** about LLM usage; uses self-hosted **LiteLLM proxy** and prefers open-source/cheaper models for s..."
+    },
+    "latency": {
+      "status": "PASS",
+      "runs": 3,
+      "successful_runs": 3,
+      "avg_ms": 656,
+      "min_ms": 431,
+      "max_ms": 1052,
+      "all_times": [
+        485,
+        431,
+        1052
+      ]
+    },
+    "streaming": {
+      "status": "PASS",
+      "total_ms": 3392,
+      "time_to_first_chunk_ms": 1802,
+      "chunk_count": 132,
+      "content_length": 745,
+      "raw_preview": " 1. **Flexible Schema** — No rigid table structures; easily accommodate new entity types and relationships without migrations.\n\n2. **Native Relationship Handling** — Connections are first-class citize..."
+    },
+    "neurolink_features": {
+      "conversation_history": {
+        "status": "PASS",
+        "latency_ms": 2134,
+        "response_references_context": false,
+        "raw_preview": " This appears to be the first message in our conversation. You haven't told me anything yet—there's no prior context or previous message from you that I can reference.\n\nWhat would you like to discuss ..."
+      },
+      "system_prompt": {
+        "status": "PASS",
+        "latency_ms": 1458,
+        "follows_system_prompt": false,
+        "raw_preview": " before providing final response\n5. CONSTITUTION:"
+      }
+    }
+  },
+  "glm-latest": {
+    "structured_json": {
+      "status": "PASS",
+      "latency_ms": 14697,
+      "valid_json": true,
+      "schema_valid": true,
+      "path": [
+        "user",
+        "preferences",
+        "tools",
+        "vscode",
+        "theme"
+      ],
+      "confidence": 0.85,
+      "usage": {
+        "input": 733,
+        "output": 681,
+        "total": 1414
+      },
+      "raw_preview": "{\"reasoning\":\"The memory contains two related pieces of information: (1) a theme preference for VS Code, and (2) a keybinding preference. Both are user preferences for a specific tool. The hierarchy s..."
+    },
+    "traversal_reasoning": {
+      "status": "PASS",
+      "latency_ms": 10562,
+      "schema_valid": true,
+      "strategy": "targeted",
+      "paths_found": 6,
+      "found_editor_prefs": true,
+      "found_skills": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 872,
+        "output": 487,
+        "total": 1359
+      },
+      "raw_preview": "{\"query_interpretation\":\"The user wants to know about the development environment and tooling configuration specifically for TypeScript development, including editor preferences, OS setup, relevant sk..."
+    },
+    "summarization": {
+      "status": "PASS",
+      "latency_ms": 7585,
+      "response_length": 818,
+      "mentions_cognito": true,
+      "mentions_typescript": true,
+      "mentions_llm": true,
+      "has_bullet_format": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 693,
+        "output": 358,
+        "total": 1051
+      },
+      "raw_preview": "**Memory Snapshot: User Profile**\n\n- **Project**: Building *Cognito*, an AI-powered memory system with a hierarchical graph structure, using TypeScript and SvelteKit (chose Svelte over React for simplicity/performance)\n- **Technical Skills**: Expert TypeScript; intermediate Rust (learning for perfor..."
+    },
+    "latency": {
+      "status": "PASS",
+      "runs": 3,
+      "successful_runs": 3,
+      "avg_ms": 641,
+      "min_ms": 582,
+      "max_ms": 694,
+      "all_times": [
+        694,
+        582,
+        647
+      ]
+    },
+    "streaming": {
+      "status": "PASS",
+      "total_ms": 3457,
+      "time_to_first_chunk_ms": 992,
+      "chunk_count": 74,
+      "content_length": 627,
+      "raw_preview": "1. **Flexible Schema** — Entities and relationships can be added without restructuring existing data.\n\n2. **Natural Relationship Modeling** — Connections between concepts are first-class citizens, not..."
+    },
+    "neurolink_features": {
+      "conversation_history": {
+        "status": "PASS",
+        "latency_ms": 13457,
+        "response_references_context": false,
+        "raw_preview": "You haven't told me anything yet—this is your first message in our conversation. \n\nIs there something specific you'd like to discuss or a project you'd like help with?"
+      },
+      "system_prompt": {
+        "status": "PASS",
+        "latency_ms": 3146,
+        "follows_system_prompt": false,
+        "raw_preview": "(empty)"
+      }
+    }
+  },
+  "glm-flash-experimental": {
+    "structured_json": {
+      "status": "PASS",
+      "latency_ms": 5945,
+      "valid_json": true,
+      "schema_valid": true,
+      "path": [
+        "user",
+        "preferences",
+        "editor",
+        "vscode",
+        "dark_mode",
+        "vim_keybindings"
+      ],
+      "confidence": 0.9,
+      "usage": {
+        "input": 354,
+        "output": 734,
+        "total": 1088
+      },
+      "raw_preview": "{\n  \"reasoning\": \"The memory content describes two specific user preferences related to an editor. I chose a hierarchical path that starts with the user entity, moves to preferences, then to the edito..."
+    },
+    "traversal_reasoning": {
+      "status": "PASS",
+      "latency_ms": 6477,
+      "schema_valid": true,
+      "strategy": "targeted",
+      "paths_found": 3,
+      "found_editor_prefs": true,
+      "found_skills": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 493,
+        "output": 831,
+        "total": 1324
+      },
+      "raw_preview": "{\n  \"query_interpretation\": \"The user is asking about the programming setup specifically for TypeScript projects, which includes editor preferences, language settings, and programming skills related t..."
+    },
+    "summarization": {
+      "status": "FAIL",
+      "latency_ms": 4181,
+      "response_length": 0,
+      "mentions_cognito": false,
+      "mentions_typescript": false,
+      "mentions_llm": false,
+      "has_bullet_format": false,
+      "quality_score": 0,
+      "usage": {
+        "input": 314,
+        "output": 512,
+        "total": 826
+      },
+      "raw_preview": "(empty)"
+    },
+    "latency": {
+      "status": "PASS",
+      "runs": 3,
+      "successful_runs": 3,
+      "avg_ms": 331,
+      "min_ms": 276,
+      "max_ms": 420,
+      "all_times": [
+        420,
+        296,
+        276
+      ]
+    },
+    "streaming": {
+      "status": "PASS",
+      "total_ms": 4353,
+      "time_to_first_chunk_ms": 3974,
+      "chunk_count": 26,
+      "content_length": 276,
+      "raw_preview": "1.  **Rich Relationship Modeling:** Efficiently stores and queries complex connections between entities (nodes and edges).\n2.  **Flexible Schema:** Easily adapts to new data types and evolving require..."
+    },
+    "neurolink_features": {
+      "conversation_history": {
+        "status": "PASS",
+        "latency_ms": 2289,
+        "response_references_context": false,
+        "raw_preview": "(empty)"
+      },
+      "system_prompt": {
+        "status": "PASS",
+        "latency_ms": 1160,
+        "follows_system_prompt": false,
+        "raw_preview": "(empty)"
+      }
+    }
+  },
+  "open-fast": {
+    "structured_json": {
+      "status": "PASS",
+      "latency_ms": 7599,
+      "valid_json": true,
+      "schema_valid": true,
+      "path": [
+        "preferences",
+        "software",
+        "editor",
+        "vscode",
+        "theme",
+        "dark_mode"
+      ],
+      "confidence": 0.95,
+      "usage": {
+        "input": 193,
+        "output": 513,
+        "total": 706
+      },
+      "raw_preview": "{\"reasoning\":\"The memory contains user preferences for a specific editor (VS Code). The best hierarchy should flow from broad to specific: start with the category (preferences), then the domain (softw..."
+    },
+    "traversal_reasoning": {
+      "status": "PASS",
+      "latency_ms": 6595,
+      "schema_valid": true,
+      "strategy": "breadth_first",
+      "paths_found": 4,
+      "found_editor_prefs": true,
+      "found_skills": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 329,
+        "output": 459,
+        "total": 788
+      },
+      "raw_preview": "{\"query_interpretation\":\"What programming setup does the user have for TypeScript projects?\",\"traversal_strategy\":\"breadth_first\",\"relevant_paths\":[{\"path\":[\"user\",\"preferences\",\"editor\"],\"relevance_s..."
+    },
+    "summarization": {
+      "status": "PASS",
+      "latency_ms": 6399,
+      "response_length": 812,
+      "mentions_cognito": true,
+      "mentions_typescript": true,
+      "mentions_llm": true,
+      "has_bullet_format": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 347,
+        "output": 450,
+        "total": 797
+      },
+      "raw_preview": "# Memory Snapshot: User Profile\n\n- **Project**: Building \"Cognito\" — an AI-powered memory system using a hierarchical graph structure (nodes = concepts/info)\n- **Tech Stack**: TypeScript expert, SvelteKit for frontend (chosen over React for simplicity/performance), self-hosted LiteLLM proxy for mult..."
+    },
+    "latency": {
+      "status": "PASS",
+      "runs": 3,
+      "successful_runs": 3,
+      "avg_ms": 478,
+      "min_ms": 448,
+      "max_ms": 511,
+      "all_times": [
+        448,
+        476,
+        511
+      ]
+    },
+    "streaming": {
+      "status": "PASS",
+      "total_ms": 3046,
+      "time_to_first_chunk_ms": 1270,
+      "chunk_count": 130,
+      "content_length": 697,
+      "raw_preview": "\n\n# 5 Benefits of Graph-Based Knowledge Storage\n\n1. **Expressive relationships** — Captures complex, multi-hop connections between entities that relational databases struggle with.\n\n2. **Flexible sche..."
+    },
+    "neurolink_features": {
+      "conversation_history": {
+        "status": "PASS",
+        "latency_ms": 2276,
+        "response_references_context": false,
+        "raw_preview": "It looks like this is the start of our conversation! I don't see any previous messages from you in this chat history, so there's nothing you've told me about yet.\n\nIs there something you'd like to sha..."
+      },
+      "system_prompt": {
+        "status": "PASS",
+        "latency_ms": 1860,
+        "follows_system_prompt": false,
+        "raw_preview": "(empty)"
+      }
+    }
+  },
+  "open-large": {
+    "structured_json": {
+      "status": "PASS",
+      "latency_ms": 10121,
+      "valid_json": true,
+      "schema_valid": true,
+      "path": [
+        "preferences",
+        "tools",
+        "editor",
+        "vscode"
+      ],
+      "confidence": 0.95,
+      "usage": {
+        "input": 632,
+        "output": 820,
+        "total": 1452
+      },
+      "raw_preview": "{\"reasoning\":\"The memory contains two distinct preferences (dark mode theme and vim keybindings) about a specific tool (VS Code). The best hierarchical structure groups by category (preferences), then..."
+    },
+    "traversal_reasoning": {
+      "status": "PASS",
+      "latency_ms": 6935,
+      "schema_valid": true,
+      "strategy": "breadth_first",
+      "paths_found": 5,
+      "found_editor_prefs": true,
+      "found_skills": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 769,
+        "output": 549,
+        "total": 1318
+      },
+      "raw_preview": "{\"query_interpretation\":\"Programming setup for TypeScript projects\",\"traversal_strategy\":\"breadth_first\",\"relevant_paths\":[{\"path\":[\"user\",\"preferences\",\"os\"],\"relevance_score\":0.8,\"reasoning\":\"Operat..."
+    },
+    "summarization": {
+      "status": "PASS",
+      "latency_ms": 6584,
+      "response_length": 2405,
+      "mentions_cognito": true,
+      "mentions_typescript": true,
+      "mentions_llm": true,
+      "has_bullet_format": true,
+      "quality_score": 1,
+      "usage": {
+        "input": 758,
+        "output": 512,
+        "total": 1270
+      },
+      "raw_preview": " The user wants me to summarize a conversation context into a concise memory snapshot (3-5 bullet points) capturing the most important facts about the user.\n\n Let me extract the key facts:\n\n 1. Project: Cognito - AI-powered memory system using hierarchical graph structure, TypeScript + SvelteKit (ch..."
+    },
+    "latency": {
+      "status": "PASS",
+      "runs": 3,
+      "successful_runs": 3,
+      "avg_ms": 427,
+      "min_ms": 377,
+      "max_ms": 507,
+      "all_times": [
+        507,
+        397,
+        377
+      ]
+    },
+    "streaming": {
+      "status": "PASS",
+      "total_ms": 3280,
+      "time_to_first_chunk_ms": 1855,
+      "chunk_count": 118,
+      "content_length": 692,
+      "raw_preview": " 1. **Rich relationship representation** — Naturally captures complex, multi-hop connections between entities that relational models struggle with.\n\n2. **Schema flexibility** — Easily accommodates new..."
+    },
+    "neurolink_features": {
+      "conversation_history": {
+        "status": "PASS",
+        "latency_ms": 2430,
+        "response_references_context": false,
+        "raw_preview": " This appears to be the start of our conversation. I don't have any record of a previous message from you telling me about something.\n\nIf you're referring to a topic from a prior conversation session,..."
+      },
+      "system_prompt": {
+        "status": "PASS",
+        "latency_ms": 1488,
+        "follows_system_prompt": true,
+        "raw_preview": " The user is asking for a simple math question: \"What is 2+2?\"\n\n However, I have two constraints:\n 1. I must always close the thinking block with  before providing my final response\n 2. I must respond..."
+      }
+    }
+  }
+}
